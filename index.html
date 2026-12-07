@@ -314,6 +314,32 @@ section{scroll-margin-top:76px}
 .pre__item div{display:grid;gap:4px;font-size:14px}.pre__item b{font-weight:500}
 .pre__item span{color:var(--muted)}
 
+/* ---------- Документы ---------- */
+.doc{position:fixed;inset:0;z-index:92;visibility:hidden}
+.doc.open{visibility:visible}
+.doc__veil{position:absolute;inset:0;background:rgba(17,17,17,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.doc.open .doc__veil{opacity:1}
+.doc__panel{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.doc.open .doc__panel{transform:none}
+.doc__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(20px,4vw,44px);border-bottom:1px solid var(--line)}
+.doc__head h3{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.doc__body{flex:1;overflow-y:auto;padding:24px clamp(20px,4vw,44px) 32px;font-size:14px;line-height:1.65;color:#2a2a2a}
+.doc__body h4{margin:22px 0 8px;font-size:15px;font-weight:600;color:var(--ink)}
+.doc__body p{margin:0 0 10px}
+.doc__body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:4px}
+.doc__meta{color:var(--muted)}
+.doc__req{list-style:none;padding:0!important;gap:0!important}
+.doc__req li{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.doc__req span{color:var(--muted)}.doc__req b{font-weight:500}
+@media(max-width:499px){.doc__req li{grid-template-columns:1fr;gap:2px}}
+.doc__note{margin:0;padding:12px clamp(20px,4vw,44px);font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.doc mark{background:#fff2b3;color:inherit;padding:0 2px}
+.ph-dark{background:transparent;color:#d6c27a}
+.doc__link{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit;font:inherit;text-align:left}
+.doc__link:hover{opacity:.7}
+.foot__bottom button{text-align:left}
+.foot__bottom button:hover{color:#fff}
+
 /* ---------- Корзина и избранное ---------- */
 .drawer{position:fixed;inset:0;z-index:85;visibility:hidden}
 .drawer.open{visibility:visible}
@@ -591,7 +617,7 @@ body{font-size:var(--t)}
           <input type="email" id="subEmail" placeholder="Ваш e-mail" aria-label="Ваш e-mail" autocomplete="email">
           <button class="btn" type="submit">Подписаться</button>
         </div>
-        <label class="chk" for="subAgree"><input type="checkbox" id="subAgree"><span>Я ознакомлен(а) с <u>политикой конфиденциальности</u> и согласен(на) с условиями <u>пользовательского соглашения</u></span></label>
+        <label class="chk" for="subAgree"><input type="checkbox" id="subAgree"><span>Я даю <button type="button" class="doc__link" data-doc="consent">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" class="doc__link" data-doc="privacy">политикой конфиденциальности</button></span></label>
         <div class="sub__msg" id="subMsg" role="status"></div>
       </form>
     </div>
@@ -629,8 +655,8 @@ body{font-size:var(--t)}
       </div>
     </div>
     <div class="foot__bottom">
-      <span>© mulifeyn, 2026</span>
-      <div><span>Политика конфиденциальности</span><span>Пользовательское соглашение</span><span>Оферта</span><span>Использование куки</span></div>
+      <span>© mulifeyn, 2026 · <mark class="ph-dark">[ФИО]</mark>, ИНН <mark class="ph-dark">[ИНН]</mark></span>
+      <div><button data-doc="privacy">Политика конфиденциальности</button><button data-doc="consent">Согласие на обработку данных</button><button data-doc="offer">Публичная оферта</button><button data-doc="cookie">Политика cookie</button><button data-doc="requisites">Реквизиты</button></div>
     </div>
   </div>
 </footer>
@@ -685,11 +711,111 @@ body{font-size:var(--t)}
         <div class="fld"><label for="cPhone">Телефон</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"><small></small></div>
         <div class="fld" id="preSizeF"><label>Размер кольца</label><div class="sizes" id="preSizes"></div></div>
         <div class="fld"><label for="cText">Комментарий (по желанию)</label><textarea id="cText" placeholder="Например: удобнее связаться в Telegram"></textarea><small></small></div>
-        <label class="chk" for="cAgree"><input type="checkbox" id="cAgree" checked><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <u>политикой конфиденциальности</u></span></label>
+        <label class="chk" for="cAgree"><input type="checkbox" id="cAgree" checked><span>Я даю <button type="button" class="doc__link" data-doc="consent">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" class="doc__link" data-doc="privacy">политикой конфиденциальности</button>, принимаю условия <button type="button" class="doc__link" data-doc="offer">оферты</button></span></label>
         <button class="btn" type="submit">Оформить предзаказ</button>
       </form>
     </div>
   </div>
+</div>
+
+<!-- Юридические документы (шаблоны). Значения в [квадратных скобках] заполнить перед запуском. -->
+<template id="doc-privacy" data-title="Политика обработки персональных данных">
+<p class="doc__meta">Редакция от <mark>[дата]</mark></p>
+<h4>1. Общие положения</h4>
+<p>1.1. Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <mark>[адрес сайта]</mark> (далее — Сайт) и составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+<p>1.2. Оператор персональных данных: <mark>[ФИО полностью]</mark>, <mark>[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span>, адрес для корреспонденции: <mark>[почтовый адрес]</mark>, e-mail: lara.shuaipova.95@mail.ru (далее — Оператор).</p>
+<p>1.3. Используя Сайт и передавая свои данные через формы Сайта, пользователь подтверждает, что ознакомился с настоящей Политикой.</p>
+<h4>2. Какие данные обрабатываются</h4>
+<ul><li>имя;</li><li>номер телефона;</li><li>адрес электронной почты;</li><li>адрес доставки и данные получателя;</li><li>сведения о заказах и предзаказах, комментарии к ним;</li><li>технические данные: файлы cookie, IP-адрес, сведения о браузере и устройстве, данные сервисов веб-аналитики.</li></ul>
+<h4>3. Цели обработки</h4>
+<ul><li>оформление, оплата и доставка заказов и предзаказов;</li><li>связь с пользователем по вопросам заказа;</li><li>рассылка новостей и предложений — только при отдельном согласии пользователя;</li><li>улучшение работы Сайта и анализ его посещаемости.</li></ul>
+<h4>4. Правовые основания</h4>
+<p>Согласие пользователя на обработку персональных данных, а также заключение и исполнение договора купли-продажи, стороной которого является пользователь (п. 1 и 5 ч. 1 ст. 6 Закона № 152-ФЗ).</p>
+<h4>5. Порядок и сроки обработки</h4>
+<p>5.1. Обработка включает сбор, запись, систематизацию, накопление, хранение, уточнение, использование, передачу, блокирование, удаление и уничтожение данных, с использованием средств автоматизации и без них.</p>
+<p>5.2. Запись, систематизация, накопление и хранение персональных данных граждан РФ осуществляются с использованием баз данных, находящихся на территории Российской Федерации.</p>
+<p>5.3. Данные хранятся до достижения целей обработки или до отзыва согласия, если более длительный срок не требуется по закону.</p>
+<h4>6. Передача третьим лицам</h4>
+<p>Данные передаются только в объёме, необходимом для исполнения заказа: службе доставки (<mark>[СДЭК]</mark>), платёжному сервису (<mark>[название платёжной системы]</mark>), а также в случаях, предусмотренных законодательством РФ.</p>
+<h4>7. Права пользователя</h4>
+<p>Пользователь вправе получить сведения об обработке своих данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие, направив запрос на e-mail lara.shuaipova.95@mail.ru. Оператор отвечает в течение 10 рабочих дней.</p>
+<h4>8. Защита данных</h4>
+<p>Оператор принимает правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, уничтожения, изменения, блокирования, копирования и распространения.</p>
+<h4>9. Заключительные положения</h4>
+<p>Оператор вправе изменять Политику. Действующая редакция всегда доступна на Сайте.</p>
+</template>
+
+<template id="doc-consent" data-title="Согласие на обработку персональных данных">
+<p>Я, субъект персональных данных, свободно, своей волей и в своём интересе даю согласие <mark>[ФИО полностью]</mark>, ИНН <mark>[ИНН]</mark> (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
+<h4>Перечень данных</h4>
+<p>Имя, номер телефона, адрес электронной почты, адрес доставки, сведения о заказах и комментарии, а также данные, собираемые с помощью файлов cookie и сервисов веб-аналитики.</p>
+<h4>Цели</h4>
+<p>Оформление, оплата и доставка заказов и предзаказов; обратная связь по заказу; при отдельном согласии — информационная рассылка.</p>
+<h4>Действия с данными</h4>
+<p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача (службе доставки и платёжному сервису в объёме, необходимом для исполнения заказа), блокирование, удаление, уничтожение — с использованием средств автоматизации и без них.</p>
+<h4>Срок и отзыв</h4>
+<p>Согласие действует до достижения целей обработки или до его отзыва. Отозвать согласие можно, направив письмо на lara.shuaipova.95@mail.ru.</p>
+<p>Порядок обработки данных описан в <button class="doc__link" data-doc="privacy">Политике обработки персональных данных</button>.</p>
+</template>
+
+<template id="doc-offer" data-title="Публичная оферта">
+<p class="doc__meta">Договор купли-продажи товаров дистанционным способом. Редакция от <mark>[дата]</mark></p>
+<h4>1. Общие положения</h4>
+<p>1.1. <mark>[ФИО полностью]</mark>, <mark>[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span> (далее — Продавец), предлагает любому лицу (далее — Покупатель) заключить договор купли-продажи товаров, представленных на сайте <mark>[адрес сайта]</mark>, на условиях настоящей оферты (ст. 437 ГК РФ).</p>
+<p>1.2. Оформление заказа на Сайте или в мессенджере Продавца означает полное и безоговорочное принятие условий оферты (акцепт).</p>
+<p>1.3. Отношения сторон регулируются ГК РФ, Законом РФ «О защите прав потребителей» и Правилами продажи товаров по договору розничной купли-продажи (Постановление Правительства РФ от 31.12.2020 № 2463).</p>
+<h4>2. Товар</h4>
+<p>2.1. Товар — украшения из фарфора ручной работы. Каждое изделие изготавливается вручную, поэтому возможны незначительные отличия от фотографий по оттенку, рисунку и форме, что не является недостатком.</p>
+<p>2.2. Изделия с элементами, покрытыми золотом или платиной, не являются ювелирными изделиями из драгоценных металлов.</p>
+<h4>3. Заказ и предзаказ</h4>
+<p>3.1. Товар в наличии отправляется, как правило, на следующий день или через день после оплаты.</p>
+<p>3.2. Товар, которого нет в наличии, можно оформить по предзаказу. Срок изготовления — около 30 дней, в отдельных случаях больше; о задержке Продавец сообщает Покупателю.</p>
+<p>3.3. При изготовлении по предзаказу возможна погрешность в размере. Если кольцо получилось меньше заказанного размера, Покупатель вправе выбрать изготовление нового изделия или отказ от покупки с возвратом внесённой суммы.</p>
+<h4>4. Цена и оплата</h4>
+<p>4.1. Цены указаны на Сайте в рублях. Стоимость доставки рассчитывается отдельно по тарифам службы доставки.</p>
+<p>4.2. Способы оплаты: <mark>[онлайн-оплата картой через платёжный сервис / перевод]</mark>. Кассовый чек направляется Покупателю в электронном виде.</p>
+<h4>5. Доставка</h4>
+<p>5.1. Доставка осуществляется службой СДЭК по России, Беларуси и Казахстану. Ориентировочный срок — 3–9 дней.</p>
+<p>5.2. Риск случайной гибели товара переходит к Покупателю с момента его получения.</p>
+<h4>6. Возврат товара</h4>
+<p>6.1. Покупатель вправе отказаться от товара надлежащего качества до его передачи, а после передачи — в течение 7 дней, если сохранены товарный вид и потребительские свойства (ст. 26.1 Закона «О защите прав потребителей»).</p>
+<p>6.2. Продавец возвращает стоимость товара в течение 10 дней с момента получения требования, за вычетом расходов на доставку возвращённого товара.</p>
+<p>6.3. При обнаружении недостатков Покупатель вправе предъявить требования, предусмотренные ст. 18 Закона «О защите прав потребителей».</p>
+<h4>7. Дополнительные условия</h4>
+<p>Если кольцо разобьётся в течение месяца после получения, Продавец предоставляет скидку 50% на новое изделие. Доступно повторное покрытие золотом или платиной. Эти условия не ограничивают права потребителя по закону.</p>
+<h4>8. Реквизиты продавца</h4>
+<p><mark>[ФИО полностью]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span>, адрес: <mark>[почтовый адрес]</mark>, e-mail: lara.shuaipova.95@mail.ru, телефон: +7 938 520-01-01.</p>
+</template>
+
+<template id="doc-cookie" data-title="Политика использования файлов cookie">
+<p>Сайт использует файлы cookie — небольшие файлы, которые сохраняются в браузере и помогают сайту работать.</p>
+<h4>Какие cookie используются</h4>
+<ul><li><b>Необходимые</b> — корзина, избранное, запоминание закрытого уведомления. Без них сайт работает некорректно.</li><li><b>Аналитические</b> — <mark>[Яндекс Метрика]</mark>: помогают понять, как посетители пользуются сайтом.</li></ul>
+<h4>Как управлять cookie</h4>
+<p>Вы можете удалить или запретить cookie в настройках браузера. В этом случае часть функций сайта может работать неправильно.</p>
+<p>Данные, полученные с помощью cookie, обрабатываются в соответствии с <button class="doc__link" data-doc="privacy">Политикой обработки персональных данных</button>.</p>
+</template>
+
+<template id="doc-requisites" data-title="Реквизиты продавца">
+<ul class="doc__req">
+<li><span>Продавец</span><b><mark>[ФИО полностью]</mark></b></li>
+<li><span>Статус</span><b><mark>[ИП / самозанятая]</mark></b></li>
+<li><span>ИНН</span><b><mark>[ИНН]</mark></b></li>
+<li data-ip><span>ОГРНИП</span><b><mark>[ОГРНИП]</mark></b></li>
+<li><span>Адрес для писем</span><b><mark>[почтовый адрес]</mark></b></li>
+<li><span>E-mail</span><b>lara.shuaipova.95@mail.ru</b></li>
+<li><span>Телефон</span><b>+7 938 520-01-01</b></li>
+</ul>
+</template>
+
+<!-- Окно документа -->
+<div class="doc" id="doc" role="dialog" aria-modal="true" aria-labelledby="docT">
+  <div class="doc__veil" data-docclose></div>
+  <article class="doc__panel">
+    <div class="doc__head"><h3 class="it" id="docT">Документ</h3><button class="drawer__x" data-docclose aria-label="Закрыть документ"></button></div>
+    <div class="doc__body" id="docBody"></div>
+    <p class="doc__note">Шаблон документа. Значения, выделенные цветом, нужно заполнить перед запуском сайта.</p>
+  </article>
 </div>
 
 <!-- Корзина -->
@@ -718,7 +844,7 @@ body{font-size:var(--t)}
 <!-- Куки -->
 <div class="cookie" id="cookie" role="region" aria-label="Уведомление о куки" hidden>
   <button class="x" id="cookieX" aria-label="Закрыть"></button>
-  <p>Мы используем файлы куки, чтобы сайт работал корректно и вам было удобно. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <u>Политикой использования файлов куки</u>.</p>
+  <p>Мы используем файлы куки, чтобы сайт работал корректно и вам было удобно. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <button type="button" class="doc__link" data-doc="cookie">Политикой использования файлов cookie</button>.</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -767,13 +893,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const TYPES={ring:'Кольцо',bracelet:'Браслет',necklace:'Ожерелье',earrings:'Серьги'};
 const P=[
  {id:1,t:'ring',n:'«Сердце»',p:4800,img:'p-ring-heart-gold',d:'Белая фарфоровая печатка с объёмным красным сердцем и четырьмя золотыми шариками.'},
- {id:2,t:'ring',n:'«Ромашка»',p:4200,img:'p-ring-flower',d:'Белое фарфоровое кольцо с объёмным цветком и золотой серединкой.'},
- {id:3,t:'ring',n:'«Маргаритка»',p:5200,img:'p-ring-daisy',pre:true,d:'Квадратная печатка: белый цветок на кобальтовом фоне, золотая серединка и золотая кайма.'},
+ {id:2,t:'ring',n:'«Маргаритка»',p:5200,img:'p-ring-daisy',pre:true,d:'Квадратная печатка: белый цветок на кобальтовом фоне, золотая серединка и золотая кайма.'},
+ {id:3,t:'ring',n:'«Ромашка»',p:4200,img:'p-ring-flower',d:'Белое фарфоровое кольцо с объёмным цветком и золотой серединкой.'},
  {id:4,t:'ring',n:'«Лимон»',p:4600,img:'p-ring-lemon',d:'Белое кольцо в синий горох с объёмным лимоном в золотой рамке.'},
- {id:5,t:'ring',n:'«Полосатое сердце»',p:4500,img:'p-ring-heart-stripe',d:'Красные полосы и красное сердце в золотом контуре.'},
+ {id:5,t:'ring',n:'«Серебряное сердце»',p:4700,img:'p-ring-silver-heart',d:'Чёрно-белые полосы и объёмное сердце, покрытое платиной.'},
  {id:6,t:'ring',n:'«Mon âme»',p:5400,img:'p-ring-mon-ame',d:'Кольцо-сердце в золотой рамке с надписью «mon âme» («моя душа») и красной полоской по краю.'},
- {id:7,t:'ring',n:'«Рыбка»',p:4900,img:'p-ring-fish',pre:true,d:'Овальная печатка с объёмной красной рыбкой, золотом и голубой каймой.'},
- {id:8,t:'ring',n:'«Серебряное сердце»',p:4700,img:'p-ring-silver-heart',d:'Чёрно-белые полосы и объёмное сердце, покрытое платиной.'},
+ {id:7,t:'ring',n:'«Полосатое сердце»',p:4500,img:'p-ring-heart-stripe',d:'Красные полосы и красное сердце в золотом контуре.'},
+ {id:8,t:'ring',n:'«Рыбка»',p:4900,img:'p-ring-fish',pre:true,d:'Овальная печатка с объёмной красной рыбкой, золотом и голубой каймой.'},
 ];
 const rub=n=>n.toLocaleString('ru-RU')+' р.';
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/></svg>';
@@ -870,6 +996,16 @@ function bindCustom(){const f=$('#customForm');if(!f)return;
     if(!ok)return;
     cIn.innerHTML=`<div class="custom__ok"><h3 class="it" style="margin:0;font-size:var(--h)">Спасибо!</h3><p>Предзаказ на «${preCur.n.replace(/[«»]/g,'')}» принят. Мы свяжемся с вами в Telegram или по телефону, чтобы подтвердить детали и срок.</p><p style="font-size:12px">Это макет: на готовом сайте заявка придёт на почту или в Telegram.</p><button class="btn" data-cclose style="width:auto">Хорошо</button></div>`})}
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(srch.classList.contains('open'))closeSearch();if(cst.classList.contains('open'))closeCustom()});
+
+/* ---------- Документы ---------- */
+const docEl=$('#doc');
+function openDoc(k){const t=document.getElementById('doc-'+k);if(!t)return;
+  $('#docT').textContent=t.dataset.title;$('#docBody').innerHTML=t.innerHTML;$('#docBody').scrollTop=0;
+  docEl.classList.add('open');document.body.classList.add('lock')}
+function closeDoc(){docEl.classList.remove('open');if(!document.querySelector('.modal.open,.drawer.open,.srch.open,.side.open'))document.body.classList.remove('lock')}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){e.preventDefault();e.stopPropagation();openDoc(d.dataset.doc)}},true);
+docEl.addEventListener('click',e=>{if(e.target.closest('[data-docclose]'))closeDoc()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&docEl.classList.contains('open')){e.stopImmediatePropagation();closeDoc()}},true);
 
 /* ---------- Окно товара ---------- */
 const modal=$('#modal');let cur,lastFocus;
