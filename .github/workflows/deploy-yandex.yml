@@ -1,0 +1,43 @@
+name: Deploy to Yandex Object Storage
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "build-dist.sh", ".github/workflows/deploy-yandex.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-yandex
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_KEY }}
+      AWS_DEFAULT_REGION: ru-central1
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      BUCKET: mulifeyn.shop
+      ENDPOINT: https://storage.yandexcloud.net
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          if [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Добавьте секреты YC_KEY_ID и YC_SECRET_KEY в Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+
+      - name: Build site
+        run: bash build-dist.sh
+
+      - name: Upload site
+        run: |
+          aws s3 sync dist "s3://$BUCKET" --endpoint-url "$ENDPOINT" --delete
+          # страницы и служебные файлы — без долгого кэша, чтобы правки были видны сразу
+          for f in index.html robots.txt sitemap.xml; do
+            aws s3 cp "dist/$f" "s3://$BUCKET/$f" --endpoint-url "$ENDPOINT" --cache-control "no-cache"
+          done
