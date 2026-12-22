@@ -3,8 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf dist && mkdir -p dist
-cp -r site/img site/video dist/
-cp site/favicon.svg site/favicon-32.png site/apple-touch-icon.png site/favicon.ico site/robots.txt site/sitemap.xml dist/
+cp -r site/. dist/
 {
   echo '<!doctype html><html lang="ru"><head><meta charset="utf-8">'
   echo '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'

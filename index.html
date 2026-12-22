@@ -348,6 +348,12 @@ section{scroll-margin-top:76px}
 .doc__link{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px;color:inherit;font:inherit;text-align:left}
 .doc__link:hover{opacity:.7}
 .foot__bottom button{text-align:left}
+mark.is-filled{background:transparent!important;color:inherit!important;padding:0}
+.modal__img{position:relative}
+.modal__thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.modal__thumbs button{width:52px;height:58px;padding:0;background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.modal__thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.modal__thumbs img{width:100%;height:100%;object-fit:cover}
 .foot__dev{color:#8f8782;text-decoration:none;white-space:nowrap}
 .foot__dev:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .foot__bottom button:hover{color:#fff}
@@ -505,13 +511,13 @@ body{font-size:var(--t)}
       <button data-go="contacts" data-k="def" data-cap="Напишите нам">Контакты</button>
     </nav>
     <div class="side__contact">
-      <b>Telegram @mulifeynn</b>
-      <span>+7 938 520-01-01 (Telegram, WhatsApp)</span>
-      <span>lara.shuaipova.95@mail.ru</span>
+      <b>Telegram <span data-c="tg">@mulifeynn</span></b>
+      <span><span data-c="phone">+7 938 520-01-01</span> (Telegram, WhatsApp)</span>
+      <span><span data-c="email">lara.shuaipova.95@mail.ru</span></span>
       <span>Если у вас есть вопросы по размеру, подарку или предзаказу, напишите нам. Будем рады помочь.</span>
     </div>
     <div class="socials">
-      <a href="https://t.me/mulifeynn" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 14l9.4-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3z"/></svg></a>
+      <a href="https://t.me/mulifeynn" data-c-href="tg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 14l9.4-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3z"/></svg></a>
       <span aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5l.9 2.2c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></span>
       <span aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" style="fill:currentColor;stroke:none"/></svg></span>
     </div>
@@ -579,7 +585,7 @@ body{font-size:var(--t)}
           <div class="acc__panel"><div><div class="acc__body">
             <p>Доставляем транспортной компанией СДЭК по России, Беларуси и Казахстану (при возможности оплаты на карту РФ).</p>
             <div class="hl"><span>3–9 дней</span><span>Москва: 3 дня</span><span>Санкт-Петербург: 4 дня</span><span>Отправка на следующий день или через день</span></div>
-            <p>Доставку в другие страны уточняйте в Telegram @mulifeynn или по контактам ниже.</p>
+            <p>Доставку в другие страны уточняйте в Telegram <span data-c="tg">@mulifeynn</span> или по контактам ниже.</p>
           </div></div></div>
         </div>
         <div class="acc__item">
@@ -642,7 +648,7 @@ body{font-size:var(--t)}
       <div class="foot__brand">
         <img src="site/img/logo-white.svg" alt="mulifeyn" loading="lazy">
         <div class="socials">
-          <a href="https://t.me/mulifeynn" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 14l9.4-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3z"/></svg></a>
+          <a href="https://t.me/mulifeynn" data-c-href="tg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.7 14l9.4-5.9c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3z"/></svg></a>
           <span aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.8 9.8 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5l.9 2.2c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></span>
           <span aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" style="fill:currentColor;stroke:none"/></svg></span>
         </div>
@@ -661,13 +667,13 @@ body{font-size:var(--t)}
         <li><button data-go="catalog" data-filter="earrings">Серьги</button></li>
       </ul>
       <div class="foot__mail">
-        <b>Telegram @mulifeynn</b>
-        <p>+7 938 520-01-01 (Telegram, WhatsApp)<br>lara.shuaipova.95@mail.ru</p>
+        <b>Telegram <span data-c="tg">@mulifeynn</span></b>
+        <p><span data-c="phone">+7 938 520-01-01</span> (Telegram, WhatsApp)<br><span data-c="email">lara.shuaipova.95@mail.ru</span></p>
         <p style="margin-top:12px">Если у вас есть вопросы по размеру, подарку или предзаказу, напишите нам. Будем рады помочь.</p>
       </div>
     </div>
     <div class="foot__bottom">
-      <span>© mulifeyn, 2026 · <mark class="ph-dark">[ФИО]</mark>, ИНН <mark class="ph-dark">[ИНН]</mark></span>
+      <span>© mulifeyn, 2026 · <mark class="ph-dark" data-c="fio">[ФИО]</mark>, ИНН <mark class="ph-dark" data-c="inn">[ИНН]</mark></span>
       <div><button data-doc="privacy">Политика конфиденциальности</button><button data-doc="consent">Согласие на обработку данных</button><button data-doc="offer">Публичная оферта</button><button data-doc="cookie">Политика cookie</button><button data-doc="requisites">Реквизиты</button></div>
       <a class="foot__dev" href="https://faevdsgn.space/" target="_blank" rel="noopener">Разработка сайта — faevdsgn</a>
     </div>
@@ -678,7 +684,7 @@ body{font-size:var(--t)}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal__box">
     <button class="modal__x" id="mClose" aria-label="Закрыть"></button>
-    <div class="modal__img"><img id="mImg" src="site/img/ring-red-heart.jpg" alt=""></div>
+    <div class="modal__img"><div class="modal__thumbs" id="mThumbs"></div><img id="mImg" src="site/img/ring-red-heart.jpg" alt=""></div>
     <div class="modal__info">
       <span class="lbl" id="mType">Кольцо</span>
       <h3 class="it" id="mName">Название</h3>
@@ -736,7 +742,7 @@ body{font-size:var(--t)}
 <p class="doc__meta">Редакция от <mark>[дата]</mark></p>
 <h4>1. Общие положения</h4>
 <p>1.1. Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <mark>[адрес сайта]</mark> (далее — Сайт) и составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
-<p>1.2. Оператор персональных данных: <mark>[ФИО полностью]</mark>, <mark>[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span>, адрес для корреспонденции: <mark>[почтовый адрес]</mark>, e-mail: lara.shuaipova.95@mail.ru (далее — Оператор).</p>
+<p>1.2. Оператор персональных данных: <mark data-c="fio">[ФИО полностью]</mark>, <mark data-c="status">[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark data-c="inn">[ИНН]</mark><span data-ip>, ОГРНИП <mark data-c="ogrnip">[ОГРНИП]</mark></span>, адрес для корреспонденции: <mark data-c="address">[почтовый адрес]</mark>, e-mail: <span data-c="email">lara.shuaipova.95@mail.ru</span> (далее — Оператор).</p>
 <p>1.3. Используя Сайт и передавая свои данные через формы Сайта, пользователь подтверждает, что ознакомился с настоящей Политикой.</p>
 <h4>2. Какие данные обрабатываются</h4>
 <ul><li>имя;</li><li>номер телефона;</li><li>адрес электронной почты;</li><li>адрес доставки и данные получателя;</li><li>сведения о заказах и предзаказах, комментарии к ним;</li><li>технические данные: файлы cookie, IP-адрес, сведения о браузере и устройстве, данные сервисов веб-аналитики.</li></ul>
@@ -751,7 +757,7 @@ body{font-size:var(--t)}
 <h4>6. Передача третьим лицам</h4>
 <p>Данные передаются только в объёме, необходимом для исполнения заказа: службе доставки (<mark>[СДЭК]</mark>), платёжному сервису (<mark>[название платёжной системы]</mark>), а также в случаях, предусмотренных законодательством РФ.</p>
 <h4>7. Права пользователя</h4>
-<p>Пользователь вправе получить сведения об обработке своих данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие, направив запрос на e-mail lara.shuaipova.95@mail.ru. Оператор отвечает в течение 10 рабочих дней.</p>
+<p>Пользователь вправе получить сведения об обработке своих данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие, направив запрос на e-mail <span data-c="email">lara.shuaipova.95@mail.ru</span>. Оператор отвечает в течение 10 рабочих дней.</p>
 <h4>8. Защита данных</h4>
 <p>Оператор принимает правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, уничтожения, изменения, блокирования, копирования и распространения.</p>
 <h4>9. Заключительные положения</h4>
@@ -759,7 +765,7 @@ body{font-size:var(--t)}
 </template>
 
 <template id="doc-consent" data-title="Согласие на обработку персональных данных">
-<p>Я, субъект персональных данных, свободно, своей волей и в своём интересе даю согласие <mark>[ФИО полностью]</mark>, ИНН <mark>[ИНН]</mark> (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
+<p>Я, субъект персональных данных, свободно, своей волей и в своём интересе даю согласие <mark data-c="fio">[ФИО полностью]</mark>, ИНН <mark data-c="inn">[ИНН]</mark> (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
 <h4>Перечень данных</h4>
 <p>Имя, номер телефона, адрес электронной почты, адрес доставки, сведения о заказах и комментарии, а также данные, собираемые с помощью файлов cookie и сервисов веб-аналитики.</p>
 <h4>Цели</h4>
@@ -767,14 +773,14 @@ body{font-size:var(--t)}
 <h4>Действия с данными</h4>
 <p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача (службе доставки и платёжному сервису в объёме, необходимом для исполнения заказа), блокирование, удаление, уничтожение — с использованием средств автоматизации и без них.</p>
 <h4>Срок и отзыв</h4>
-<p>Согласие действует до достижения целей обработки или до его отзыва. Отозвать согласие можно, направив письмо на lara.shuaipova.95@mail.ru.</p>
+<p>Согласие действует до достижения целей обработки или до его отзыва. Отозвать согласие можно, направив письмо на <span data-c="email">lara.shuaipova.95@mail.ru</span>.</p>
 <p>Порядок обработки данных описан в <button class="doc__link" data-doc="privacy">Политике обработки персональных данных</button>.</p>
 </template>
 
 <template id="doc-offer" data-title="Публичная оферта">
 <p class="doc__meta">Договор купли-продажи товаров дистанционным способом. Редакция от <mark>[дата]</mark></p>
 <h4>1. Общие положения</h4>
-<p>1.1. <mark>[ФИО полностью]</mark>, <mark>[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span> (далее — Продавец), предлагает любому лицу (далее — Покупатель) заключить договор купли-продажи товаров, представленных на сайте <mark>[адрес сайта]</mark>, на условиях настоящей оферты (ст. 437 ГК РФ).</p>
+<p>1.1. <mark data-c="fio">[ФИО полностью]</mark>, <mark data-c="status">[индивидуальный предприниматель / плательщик налога на профессиональный доход]</mark>, ИНН <mark data-c="inn">[ИНН]</mark><span data-ip>, ОГРНИП <mark data-c="ogrnip">[ОГРНИП]</mark></span> (далее — Продавец), предлагает любому лицу (далее — Покупатель) заключить договор купли-продажи товаров, представленных на сайте <mark>[адрес сайта]</mark>, на условиях настоящей оферты (ст. 437 ГК РФ).</p>
 <p>1.2. Оформление заказа на Сайте или в мессенджере Продавца означает полное и безоговорочное принятие условий оферты (акцепт).</p>
 <p>1.3. Отношения сторон регулируются ГК РФ, Законом РФ «О защите прав потребителей» и Правилами продажи товаров по договору розничной купли-продажи (Постановление Правительства РФ от 31.12.2020 № 2463).</p>
 <h4>2. Товар</h4>
@@ -797,7 +803,7 @@ body{font-size:var(--t)}
 <h4>7. Дополнительные условия</h4>
 <p>Если кольцо разобьётся в течение месяца после получения, Продавец предоставляет скидку 50% на новое изделие. Доступно повторное покрытие золотом или платиной. Эти условия не ограничивают права потребителя по закону.</p>
 <h4>8. Реквизиты продавца</h4>
-<p><mark>[ФИО полностью]</mark>, ИНН <mark>[ИНН]</mark><span data-ip>, ОГРНИП <mark>[ОГРНИП]</mark></span>, адрес: <mark>[почтовый адрес]</mark>, e-mail: lara.shuaipova.95@mail.ru, телефон: +7 938 520-01-01.</p>
+<p><mark data-c="fio">[ФИО полностью]</mark>, ИНН <mark data-c="inn">[ИНН]</mark><span data-ip>, ОГРНИП <mark data-c="ogrnip">[ОГРНИП]</mark></span>, адрес: <mark data-c="address">[почтовый адрес]</mark>, e-mail: <span data-c="email">lara.shuaipova.95@mail.ru</span>, телефон: <span data-c="phone">+7 938 520-01-01</span>.</p>
 </template>
 
 <template id="doc-cookie" data-title="Политика использования файлов cookie">
@@ -811,13 +817,13 @@ body{font-size:var(--t)}
 
 <template id="doc-requisites" data-title="Реквизиты продавца">
 <ul class="doc__req">
-<li><span>Продавец</span><b><mark>[ФИО полностью]</mark></b></li>
-<li><span>Статус</span><b><mark>[ИП / самозанятая]</mark></b></li>
-<li><span>ИНН</span><b><mark>[ИНН]</mark></b></li>
-<li data-ip><span>ОГРНИП</span><b><mark>[ОГРНИП]</mark></b></li>
-<li><span>Адрес для писем</span><b><mark>[почтовый адрес]</mark></b></li>
-<li><span>E-mail</span><b>lara.shuaipova.95@mail.ru</b></li>
-<li><span>Телефон</span><b>+7 938 520-01-01</b></li>
+<li><span>Продавец</span><b><mark data-c="fio">[ФИО полностью]</mark></b></li>
+<li><span>Статус</span><b><mark data-c="status">[ИП / самозанятая]</mark></b></li>
+<li><span>ИНН</span><b><mark data-c="inn">[ИНН]</mark></b></li>
+<li data-ip><span>ОГРНИП</span><b><mark data-c="ogrnip">[ОГРНИП]</mark></b></li>
+<li><span>Адрес для писем</span><b><mark data-c="address">[почтовый адрес]</mark></b></li>
+<li><span>E-mail</span><b><span data-c="email">lara.shuaipova.95@mail.ru</span></b></li>
+<li><span>Телефон</span><b><span data-c="phone">+7 938 520-01-01</span></b></li>
 </ul>
 </template>
 
@@ -862,6 +868,7 @@ body{font-size:var(--t)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="site/products.js?v=1"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -904,27 +911,18 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- Товары (примерные) ---------- */
 const TYPES={ring:'Кольцо',bracelet:'Браслет',necklace:'Ожерелье',earrings:'Серьги'};
-const P=[
- {id:1,t:'ring',n:'«Сердце»',p:4800,img:'p-ring-heart-gold',d:'Белая фарфоровая печатка с объёмным красным сердцем и четырьмя золотыми шариками.'},
- {id:2,t:'ring',n:'«Маргаритка»',p:5200,img:'p-ring-daisy',pre:true,d:'Квадратная печатка: белый цветок на кобальтовом фоне, золотая серединка и золотая кайма.'},
- {id:3,t:'ring',n:'«Ромашка»',p:4200,img:'p-ring-flower',d:'Белое фарфоровое кольцо с объёмным цветком и золотой серединкой.'},
- {id:4,t:'ring',n:'«Лимон»',p:4600,img:'p-ring-lemon',d:'Белое кольцо в синий горох с объёмным лимоном в золотой рамке.'},
- {id:5,t:'ring',n:'«Серебряное сердце»',p:4700,img:'p-ring-silver-heart',d:'Чёрно-белые полосы и объёмное сердце, покрытое платиной.'},
- {id:6,t:'ring',n:'«Mon âme»',p:5400,img:'p-ring-mon-ame',d:'Кольцо-сердце в золотой рамке с надписью «mon âme» («моя душа») и красной полоской по краю.'},
- {id:7,t:'ring',n:'«Полосатое сердце»',p:4500,img:'p-ring-heart-stripe',d:'Красные полосы и красное сердце в золотом контуре.'},
- {id:8,t:'ring',n:'«Рыбка»',p:4900,img:'p-ring-fish',pre:true,d:'Овальная печатка с объёмной красной рыбкой, золотом и голубой каймой.'},
-];
+const P=(window.PRODUCTS||[]).filter(p=>!p.hidden&&p.img).map(p=>({...p,id:+p.id}));
 const rub=n=>n.toLocaleString('ru-RU')+' р.';
 const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/></svg>';
 const grid=$('#grid');
 grid.innerHTML=P.map(p=>`<div class="card" data-t="${p.t}">
   <button class="card__fav" aria-pressed="false" aria-label="В избранное: ${p.n}" data-fav="${p.id}">${heart}</button>
   <button class="card__open" data-open="${p.id}">
-   <span class="card__img"><img src="site/img/${p.img}.jpg" alt="${TYPES[p.t]} ${p.n}" loading="lazy">
+   <span class="card__img"><img src="${p.img}" alt="${TYPES[p.t]} ${p.n}" loading="lazy">
 </span>
    <span class="card__body"><span class="card__name">${TYPES[p.t]} ${p.n}</span><span class="card__price">${rub(p.p)}</span></span>
   </button>
-  <div class="card__act">${p.pre?`<span class="card__stock">Нет в наличии</span><button class="card__btn card__btn--ghost" data-pre="${p.id}">Предзаказ</button>`:`<span class="card__stock card__stock--on">В наличии</span><button class="card__btn" data-tocart="${p.id}">В корзину</button>`}</div></div>`).join('')+`<div class="empty" id="empty" hidden><span class="it">Скоро здесь</span>Изделия появятся после съёмки. Предзаказ можно оформить в Telegram @mulifeynn</div>`;
+  <div class="card__act">${p.pre?`<span class="card__stock">Нет в наличии</span><button class="card__btn card__btn--ghost" data-pre="${p.id}">Предзаказ</button>`:`<span class="card__stock card__stock--on">В наличии</span><button class="card__btn" data-tocart="${p.id}">В корзину</button>`}</div></div>`).join('')+`<div class="empty" id="empty" hidden><span class="it">Скоро здесь</span>Изделия появятся после съёмки. Предзаказ можно оформить в Telegram <span data-c="tg">@mulifeynn</span></div>`;
 
 const F=[['all','Все'],['ring','Кольца'],['bracelet','Браслеты'],['necklace','Ожерелья'],['earrings','Серьги']];
 $('#filters').innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
@@ -950,13 +948,13 @@ function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);
 function addToCart(id,size){const k=id+'|'+(size||'');cart.set(k,(cart.get(k)||0)+1);renderCart()}
 function renderFav(){$('#favN').textContent=favs.size;const L=$('#favList');
   if(!favs.size){L.innerHTML='<div class="drawer__empty"><span class="it">Здесь пока пусто</span>Нажмите на сердечко у изделия, чтобы сохранить его<button class="link" data-go="catalog" style="color:var(--ink)">Перейти в каталог</button></div>';return}
-  L.innerHTML=[...favs].map(id=>{const p=byId(id);return `<div class="item"><img src="site/img/${p.img}.jpg" alt=""><div class="item__info">
+  L.innerHTML=[...favs].map(id=>{const p=byId(id);return `<div class="item"><img src="${p.img}" alt=""><div class="item__info">
    <span class="item__name">${TYPES[p.t]} ${p.n}</span><span class="item__meta">${rub(p.p)}${p.pre?' · предзаказ':''}</span>
    <div class="item__row">${p.pre?'<span></span>':`<button class="item__add" data-tocart="${id}">В корзину</button>`}<button class="item__del" data-unfav="${id}">Удалить</button></div></div></div>`}).join('')}
 function renderCart(){let n=0,sum=0;cart.forEach((q,k)=>{n+=q;sum+=q*byId(+k.split('|')[0]).p});
   $('#cartN').textContent=n;$('#cartSum').textContent=rub(sum);$('#cartFoot').hidden=!n;const L=$('#cartList');
   if(!n){L.innerHTML='<div class="drawer__empty"><span class="it">Корзина пуста</span>Загляните в каталог: там много ярких изделий<button class="link" data-go="catalog" style="color:var(--ink)">Перейти в каталог</button></div>';return}
-  L.innerHTML=[...cart].map(([k,q])=>{const[id,sz]=k.split('|'),p=byId(+id);return `<div class="item"><img src="site/img/${p.img}.jpg" alt=""><div class="item__info">
+  L.innerHTML=[...cart].map(([k,q])=>{const[id,sz]=k.split('|'),p=byId(+id);return `<div class="item"><img src="${p.img}" alt=""><div class="item__info">
    <span class="item__name">${TYPES[p.t]} ${p.n}</span><span class="item__meta">${sz?'Размер '+sz+' · ':''}${rub(p.p)}</span>
    <div class="item__row"><div class="qty"><button data-q="-1" data-k="${k}" aria-label="Меньше">−</button><span>${q}</span><button data-q="1" data-k="${k}" aria-label="Больше">+</button></div>
    <button class="item__del" data-del="${k}">Удалить</button></div></div></div>`}).join('')}
@@ -981,7 +979,7 @@ function closeSearch(){srch.classList.remove('open');document.body.classList.rem
 function runSearch(){const q=sIn.value.trim().toLowerCase();$('#searchHint').hidden=!!q;
   if(!q){sRes.innerHTML='';return}
   const hits=P.filter(p=>(TYPES[p.t]+' '+p.n+' '+p.d).toLowerCase().replace(/[«»]/g,'').includes(q));
-  sRes.innerHTML=hits.length?hits.map(p=>`<button class="res" data-sopen="${p.id}"><img src="site/img/${p.img}.jpg" alt=""><span>${TYPES[p.t]} ${p.n}</span><b>${rub(p.p)}</b></button>`).join('')
+  sRes.innerHTML=hits.length?hits.map(p=>`<button class="res" data-sopen="${p.id}"><img src="${p.img}" alt=""><span>${TYPES[p.t]} ${p.n}</span><b>${rub(p.p)}</b></button>`).join('')
     :`<div class="search__none">По запросу «${q.replace(/[<>&]/g,'')}» ничего не нашлось. Попробуйте «кольцо» или «жемчуг».</div>`}
 $('#searchOpen').onclick=openSearch;sIn.addEventListener('input',runSearch);
 srch.addEventListener('click',e=>{if(e.target.closest('[data-sclose]'))return closeSearch();
@@ -992,7 +990,7 @@ srch.addEventListener('click',e=>{if(e.target.closest('[data-sclose]'))return cl
 const cst=$('#custom'),cIn=$('#customIn'),cFormHTML=cIn.innerHTML;let preCur=null;
 function openPre(id){preCur=P.find(p=>p.id===id);if(side.classList.contains('open'))closeMenu();
   cIn.innerHTML=cFormHTML;bindCustom();
-  $('#preImg').src=`site/img/${preCur.img}.jpg`;$('#preName').textContent=`${TYPES[preCur.t]} ${preCur.n}`;$('#prePrice').textContent=rub(preCur.p);
+  $('#preImg').src=`${preCur.img}`;$('#preName').textContent=`${TYPES[preCur.t]} ${preCur.n}`;$('#prePrice').textContent=rub(preCur.p);
   $('#preSizeF').hidden=preCur.t!=='ring';
   $('#preSizes').innerHTML=['15','16','16,5','17','17,5','18','19'].map((s,i)=>`<button type="button" aria-pressed="${i===3}">${s}</button>`).join('');
   cst.classList.add('open');document.body.classList.add('lock');setTimeout(()=>{const n=$('#cName');n&&n.focus()},250)}
@@ -1013,7 +1011,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(srch.classList.cont
 /* ---------- Документы ---------- */
 const docEl=$('#doc');
 function openDoc(k){const t=document.getElementById('doc-'+k);if(!t)return;
-  $('#docT').textContent=t.dataset.title;$('#docBody').innerHTML=t.innerHTML;$('#docBody').scrollTop=0;
+  $('#docT').textContent=t.dataset.title;$('#docBody').innerHTML=t.innerHTML;fillContacts($('#docBody'));$('#docBody').scrollTop=0;
   docEl.classList.add('open');document.body.classList.add('lock')}
 function closeDoc(){docEl.classList.remove('open');if(!document.querySelector('.modal.open,.drawer.open,.srch.open,.side.open'))document.body.classList.remove('lock')}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){e.preventDefault();e.stopPropagation();openDoc(d.dataset.doc)}},true);
@@ -1023,7 +1021,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&docEl.classList.contains('op
 /* ---------- Окно товара ---------- */
 const modal=$('#modal');let cur,lastFocus;
 function openModal(id){cur=P.find(p=>p.id===id);lastFocus=document.activeElement;
-  $('#mImg').src=`site/img/${cur.img}.jpg`;$('#mImg').alt=`${TYPES[cur.t]} ${cur.n}`;
+  $('#mImg').src=`${cur.img}`;{const ph=[cur.img,...(cur.imgs||[])].filter(Boolean),th=$('#mThumbs');th.innerHTML=ph.length>1?ph.map((u,i)=>`<button type="button" aria-pressed="${i===0}" data-ph="${u}" aria-label="Фото ${i+1}"><img src="${u}" alt=""></button>`).join(''):'';th.onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;$('#mImg').src=b.dataset.ph;$$('#mThumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}$('#mImg').alt=`${TYPES[cur.t]} ${cur.n}`;
   $('#mType').textContent=TYPES[cur.t]+(cur.pre?' · под заказ':' · в наличии');$('#mName').textContent=cur.n;$('#mPrice').textContent=rub(cur.p);$('#mDesc').textContent=cur.d+' Фарфор, ручная роспись.';
   $('#mSizesWrap').hidden=cur.t!=='ring';
   $('#mSizes').innerHTML=['15','16','16,5','17','17,5','18','19'].map((s,i)=>`<button aria-pressed="${i===3}">${s}</button>`).join('');
@@ -1072,5 +1070,12 @@ function showCookie(){let seen=false;try{seen=localStorage.getItem('mf-cookie')=
   if(seen)return;ck.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add('show')))}
 function hideCookie(){ck.classList.remove('show');setTimeout(()=>ck.hidden=true,400);try{localStorage.setItem('mf-cookie','1')}catch(_){}}
 $('#cookieX').onclick=hideCookie;
+/* ---------- Контакты и реквизиты из products.js ---------- */
+function fillContacts(root){const C=window.CONTACTS||{};
+  root.querySelectorAll('[data-c]').forEach(el=>{const v=String(C[el.dataset.c]||'').trim();if(!v)return;el.textContent=el.dataset.c==='tg'?'@'+v.replace(/^@/,''):v;el.classList.add('is-filled')});
+  const tg=String(C.tg||'').replace(/^@/,'').trim();if(tg)root.querySelectorAll('[data-c-href="tg"]').forEach(a=>a.href='https://t.me/'+tg);
+  if(C.status&&!/ИП|предприним/i.test(C.status))root.querySelectorAll('[data-ip]').forEach(e=>e.remove())}
+fillContacts(document);
+
 })();
 </script>

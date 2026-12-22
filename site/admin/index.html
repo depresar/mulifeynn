@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка — mulifeyn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- ===== Вход ===== -->
+<section class="login" id="login" hidden>
+  <form class="login__box" id="login-form">
+    <img src="/img/logo.svg" alt="mulifeyn">
+    <h1><em>админка</em></h1>
+    <p class="muted">Вставьте ключ доступа. Браузер запомнит его, и в следующий раз админка откроется сразу.</p>
+    <input type="password" id="token" placeholder="github_pat_…" autocomplete="current-password" required>
+    <button class="btn btn--wine" type="submit">Войти</button>
+    <p class="err" id="login-err" hidden></p>
+  </form>
+</section>
+
+<!-- ===== Приложение ===== -->
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <a class="bar__logo" href="/" target="_blank" rel="noopener" title="Открыть сайт"><img src="/img/logo.svg" alt="mulifeyn"></a>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="page"><svg class="tab__i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg><span class="lg">Страница</span><span class="sm">Страница</span></button>
+      <button class="tab" data-tab="products"><svg class="tab__i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10l-1 11H8z"/><path d="M9.5 9V7a2.5 2.5 0 0 1 5 0v2"/></svg><span class="lg">Товары</span><span class="sm">Товары</span></button>
+      <button class="tab" data-tab="contacts"><svg class="tab__i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span class="lg">Контакты и реквизиты</span><span class="sm">Контакты</span></button>
+      <button class="tab" data-tab="help"><svg class="tab__i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg><span class="lg">Как пользоваться</span><span class="sm">Помощь</span></button>
+    </nav>
+    <div class="bar__right">
+      <span class="status" id="status"></span>
+      <button class="btn btn--wine" id="publish" disabled>Опубликовать</button>
+      <button class="icon-btn" id="menu-btn" title="Ещё" aria-label="Ещё">⋯</button>
+      <div class="menu" id="menu" hidden>
+        <a href="/" target="_blank" rel="noopener">Открыть сайт</a>
+        <button id="discard">Отменить неопубликованные изменения</button>
+        <button id="logout">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Страница: сайт с правкой кликом -->
+  <main class="pane" data-pane="page">
+    <div class="pagebar">
+      <div class="seg" id="device">
+        <button class="is-active" data-device="desktop">Компьютер</button>
+        <button data-device="mobile">Телефон</button>
+      </div>
+      <p class="hint">Кликните на текст и печатайте. Кликните на фото, чтобы заменить. Товары — во вкладке «Товары», телефон, Telegram и реквизиты — в «Контактах».</p>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Сайт"></iframe></div>
+  </main>
+
+  <!-- Товары -->
+  <main class="pane" data-pane="products" hidden>
+    <div class="pane__head">
+      <h2>Товары</h2>
+      <div class="filters" id="p-filters"></div>
+      <input class="search" id="p-search" type="search" placeholder="Поиск по названию">
+      <button class="btn btn--wine" id="p-add">+ <span class="lg">Добавить товар</span><span class="sm">Товар</span></button>
+    </div>
+    <p class="hint lg">Клик по карточке — редактирование. Порядок на сайте — перетаскивайте карточки мышкой. Кружок в углу фото — выделить товар; выделите несколько, чтобы скрыть или показать их разом.</p>
+    <p class="hint sm">Нажмите на товар, чтобы изменить. Кружок на фото — выделить несколько.</p>
+    <div class="grid" id="p-grid"></div>
+    <div class="selbar" id="selbar" hidden>
+      <span class="selbar__n" id="sel-n"></span>
+      <button class="btn btn--ghost" id="sel-all"></button>
+      <span class="selbar__gap"></span>
+      <button class="btn btn--ghost" id="sel-show">Показать<span class="lg">&nbsp;на сайте</span></button>
+      <button class="btn btn--wine" id="sel-hide">Скрыть<span class="lg">&nbsp;с сайта</span></button>
+      <button class="btn btn--ghost selbar__del" id="sel-del">Удалить</button>
+      <button class="icon-btn" id="sel-clear" title="Снять выделение" aria-label="Снять выделение">×</button>
+    </div>
+  </main>
+
+  <!-- Контакты и реквизиты -->
+  <main class="pane" data-pane="contacts" hidden>
+    <div class="pane__head"><h2>Контакты и реквизиты</h2></div>
+    <p class="hint">Контакты показываются в меню, подвале и разделе «Покупателям». Реквизиты подставляются в подвал и во все документы: политику, согласие, оферту и реквизиты.</p>
+    <div class="form" id="c-form"></div>
+  </main>
+
+  <!-- Помощь -->
+  <main class="pane" data-pane="help" hidden>
+    <div class="pane__head"><h2>Как пользоваться</h2></div>
+    <div class="form help">
+      <div class="group"><h3>Главное</h3>
+        <p>Все правки сначала копятся в черновике — на сайте их ещё не видно. Вверху горит «Есть неопубликованные изменения».</p>
+        <p>Нажмите <b>«Опубликовать»</b> — через 1–2 минуты всё появится на сайте. Передумали — меню <b>⋯</b> → «Отменить неопубликованные изменения».</p>
+      </div>
+      <div class="group"><h3>Тексты и фото</h3>
+        <p>Вкладка «Страница»: наведите на текст — появится рамка. Кликните и печатайте, <b>Enter</b> — закончить, <b>Shift + Enter</b> — новая строка.</p>
+        <p>Надписи на кнопках правятся в окошке по клику. Фото — клик по фото и выбор нового файла, оно само сожмётся.</p>
+      </div>
+      <div class="group"><h3>Товары</h3>
+        <p>Клик по товару — окно со всеми полями: фото, название, раздел, цена, описание, наличие.</p>
+        <p>Фото у товара может быть до 6. Первое — главное, оно в каталоге, остальные покупатель листает в карточке товара. Лучше всего — изделие на белом фоне, вертикальный кадр.</p>
+        <p><b>Изделия нет в наличии</b> — выберите «Нет в наличии — предзаказ»: на сайте появится кнопка «Предзаказ».</p>
+        <p><b>Убрать с сайта</b> — снимите галочку «Показывать на сайте». Новые товары создаются скрытыми — заполните поля и поставьте галочку.</p>
+      </div>
+      <div class="group"><h3>Реквизиты</h3>
+        <p>Во вкладке «Контакты и реквизиты» заполните ФИО, статус, ИНН и адрес — они сами подставятся в подвал и во все документы сайта вместо жёлтых пустых мест.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Окно редактирования -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true">
+    <div class="modal__head"><h3 id="m-title"></h3><button class="icon-btn" id="m-close" aria-label="Закрыть">✕</button></div>
+    <div class="modal__body" id="m-body"></div>
+    <div class="modal__foot" id="m-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

@@ -38,6 +38,6 @@ jobs:
         run: |
           aws s3 sync dist "s3://$BUCKET" --endpoint-url "$ENDPOINT" --delete
           # страницы и служебные файлы — без долгого кэша, чтобы правки были видны сразу
-          for f in index.html robots.txt sitemap.xml; do
+          for f in index.html robots.txt sitemap.xml products.js admin/index.html admin/admin.js admin/admin.css; do
             aws s3 cp "dist/$f" "s3://$BUCKET/$f" --endpoint-url "$ENDPOINT" --cache-control "no-cache"
           done
