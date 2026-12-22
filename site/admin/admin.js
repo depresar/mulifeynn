@@ -320,7 +320,7 @@ const FRAME_CSS = `
   [data-ae]:focus { outline: 2px solid #B08A3E; background: rgba(176,138,62,.12); }
   img[data-ai] { cursor: pointer; }
   img[data-ai]:hover { outline: 3px solid #B08A3E; outline-offset: -3px; }
-  .loader, .cookie { display: none !important; }
+  .loader, .cookie, .snow { display: none !important; }
   .mf-tip { position: fixed; z-index: 99999; background: #111; color: #fff; font: 500 12px/1.3 Onest, Arial, sans-serif; padding: 6px 10px; pointer-events: none; }
 `;
 frame.addEventListener('load', () => {

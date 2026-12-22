@@ -445,8 +445,14 @@ body{font-size:var(--t)}
 @media(max-height:700px){.side__contact span:last-child{display:none}}
 @media(max-height:600px){.meta-note{font-size:11px}}
 @media(max-height:620px){.side__panel{gap:10px}.nav>button,.nav summary{font-size:15px}.socials a,.socials span{width:34px;height:34px}}
+/* ---------- Снег ---------- */
+.snow{position:fixed;inset:0;width:100%;height:100%;z-index:38;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
+
+<!-- Зимний снег на фоне всего сайта -->
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <!-- Прелоадер -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -1074,6 +1080,31 @@ function fillContacts(root){const C=window.CONTACTS||{};
   const tg=String(C.tg||'').replace(/^@/,'').trim();if(tg)root.querySelectorAll('[data-c-href="tg"]').forEach(a=>a.href='https://t.me/'+tg);
   if(C.status&&!/ИП|предприним/i.test(C.status))root.querySelectorAll('[data-ip]').forEach(e=>e.remove())}
 fillContacts(document);
+
+/* ---------- Снег: ненавязчивые снежинки поверх всех блоков ---------- */
+(()=>{const cv=document.getElementById('snow');if(!cv||reduce)return;const g=cv.getContext('2d');
+  let W,H,dpr,flakes=[],raf,last=performance.now();
+  const N=()=>Math.round(Math.min(innerWidth<700?28:55,innerWidth*innerHeight/26000));
+  function flake(top){const r=1.6+Math.random()*Math.random()*4.2;return{x:Math.random()*W,y:top?-10-Math.random()*H*.3:Math.random()*H,r,
+    vy:8+r*5+Math.random()*6,sw:10+Math.random()*24,ph:Math.random()*6.28,sp:.4+Math.random()*.6,rot:Math.random()*6.28,vr:(Math.random()-.5)*.6,
+    a:.55+Math.random()*.4,star:r>3.4}}
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    const n=N();while(flakes.length<n)flakes.push(flake(false));flakes.length=n}
+  function drawStar(f){g.save();g.translate(f.x,f.y);g.rotate(f.rot);g.beginPath();
+    for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a);g.moveTo(0,0);g.lineTo(c*f.r*1.6,s*f.r*1.6);
+      g.moveTo(c*f.r,s*f.r);g.lineTo(c*f.r+Math.cos(a+.7)*f.r*.5,s*f.r+Math.sin(a+.7)*f.r*.5);
+      g.moveTo(c*f.r,s*f.r);g.lineTo(c*f.r+Math.cos(a-.7)*f.r*.5,s*f.r+Math.sin(a-.7)*f.r*.5)}
+    g.stroke();g.restore()}
+  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;g.clearRect(0,0,W,H);
+    g.shadowColor='rgba(80,92,120,.6)';g.shadowBlur=3;g.lineCap='round';
+    for(const f of flakes){f.y+=f.vy*dt;f.ph+=f.sp*dt;f.rot+=f.vr*dt;const x=f.x+Math.sin(f.ph)*f.sw;
+      if(f.y>H+12)Object.assign(f,flake(true));
+      g.globalAlpha=f.a;g.fillStyle=g.strokeStyle='#fff';g.lineWidth=Math.max(.8,f.r*.32);
+      if(f.star){const ox=f.x;f.x=x;drawStar(f);f.x=ox}else{g.beginPath();g.arc(x,f.y,f.r*.75,0,6.283);g.fill()}}
+    g.globalAlpha=1;raf=requestAnimationFrame(frame)}
+  size();addEventListener('resize',size);raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(frame)}});
+})();
 
 })();
 </script>
